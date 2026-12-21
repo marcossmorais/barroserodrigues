@@ -28,15 +28,34 @@ if (navToggle && navMenu) {
   });
 }
 
-// Estado do cabeçalho ao rolar
+// Estado do cabeçalho ao rolar + parallax suave na hero
 const siteHeader = document.querySelector('.site-header');
-if (siteHeader) {
-  const onScroll = () => {
-    siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-}
+const heroPhotoImg = document.querySelector('.hero__photo img');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let scrollTicking = false;
+const updateOnScroll = () => {
+  const y = window.scrollY;
+  if (siteHeader) {
+    siteHeader.classList.toggle('is-scrolled', y > 24);
+  }
+  if (heroPhotoImg && !prefersReducedMotion && y < window.innerHeight * 1.2) {
+    heroPhotoImg.style.transform = `translate3d(0, ${(y * 0.14).toFixed(1)}px, 0) scale(1.04)`;
+  }
+  scrollTicking = false;
+};
+
+updateOnScroll();
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(updateOnScroll);
+    }
+  },
+  { passive: true }
+);
 
 // Ano no rodapé
 const yearEl = document.getElementById('year');

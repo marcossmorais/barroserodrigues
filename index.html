@@ -67,25 +67,70 @@
       </div>
     </section>
 
-    <!-- CREDENCIAIS / PILARES -->
+    <!-- FAIXA EDITORIAL + CREDENCIAIS -->
     <section class="credentials" aria-label="Pilares de atuação">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span class="marquee__word">Defesa Criminal</span><span class="marquee__dot"></span>
+            <span class="marquee__word">Tribunal do Júri</span><span class="marquee__dot"></span>
+            <span class="marquee__word">Estratégia</span><span class="marquee__dot"></span>
+            <span class="marquee__word">Sigilo Profissional</span><span class="marquee__dot"></span>
+            <span class="marquee__word">Atuação Firme</span><span class="marquee__dot"></span>
+            <span class="marquee__word">Atendimento Humanizado</span><span class="marquee__dot"></span>
+          </div>
+          <div class="marquee__group">
+            <span class="marquee__word">Defesa Criminal</span><span class="marquee__dot"></span>
+            <span class="marquee__word">Tribunal do Júri</span><span class="marquee__dot"></span>
+            <span class="marquee__word">Estratégia</span><span class="marquee__dot"></span>
+            <span class="marquee__word">Sigilo Profissional</span><span class="marquee__dot"></span>
+            <span class="marquee__word">Atuação Firme</span><span class="marquee__dot"></span>
+            <span class="marquee__word">Atendimento Humanizado</span><span class="marquee__dot"></span>
+          </div>
+          <div class="marquee__group">
+            <span class="marquee__word">Defesa Criminal</span><span class="marquee__dot"></span>
+            <span class="marquee__word">Tribunal do Júri</span><span class="marquee__dot"></span>
+            <span class="marquee__word">Estratégia</span><span class="marquee__dot"></span>
+            <span class="marquee__word">Sigilo Profissional</span><span class="marquee__dot"></span>
+            <span class="marquee__word">Atuação Firme</span><span class="marquee__dot"></span>
+            <span class="marquee__word">Atendimento Humanizado</span><span class="marquee__dot"></span>
+          </div>
+        </div>
+      </div>
+
       <div class="container">
         <div class="credentials__grid">
           <div class="credential reveal">
+            <span class="credential__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg>
+            </span>
             <span class="credential__label">Foco principal</span>
             <p class="credential__value">Defesa Criminal &amp; Tribunal do Júri</p>
+            <p class="credential__desc">Atuação combativa do inquérito policial ao plenário.</p>
           </div>
           <div class="credential reveal">
+            <span class="credential__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+            </span>
             <span class="credential__label">Atendimento</span>
             <p class="credential__value">Itabaiana/PB e todo o Brasil</p>
+            <p class="credential__desc">Presencial na Paraíba e acompanhamento remoto nacional.</p>
           </div>
           <div class="credential reveal">
+            <span class="credential__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 7h16M4 12h11M4 17h8"/><path d="M17 14l3 3-3 3"/></svg>
+            </span>
             <span class="credential__label">Condução</span>
-            <p class="credential__value">Estratégia técnica e individualizada</p>
+            <p class="credential__value">Estratégia individualizada</p>
+            <p class="credential__desc">Estudo minucioso dos autos e plano claro em cada fase.</p>
           </div>
           <div class="credential reveal">
+            <span class="credential__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            </span>
             <span class="credential__label">Reserva</span>
-            <p class="credential__value">Sigilo absoluto desde o primeiro contato</p>
+            <p class="credential__value">Sigilo profissional integral</p>
+            <p class="credential__desc">Discrição absoluta protegida pelo Estatuto da OAB.</p>
           </div>
         </div>
       </div>
@@ -246,8 +291,8 @@
         </header>
 
         <div class="portfolio__grid">
-          <figure class="portfolio__item portfolio__item--wide reveal">
-            <button type="button" class="portfolio__trigger" data-lightbox="assets/img/portfolio/tribunal-do-juri.jpg" data-caption="Tribunal do Júri — Defesa em plenário">
+          <figure class="portfolio__item reveal">
+            <button type="button" class="portfolio__trigger" data-lightbox="assets/img/portfolio/tribunal-do-juri.jpg" data-caption="Tribunal do Júri — Defesa oral em plenário">
               <img src="assets/img/portfolio/tribunal-do-juri.jpg" alt="Caius Barros realizando defesa oral no Tribunal do Júri" class="portfolio__img portfolio__img--juri" loading="lazy">
               <figcaption class="portfolio__caption">
                 <span class="portfolio__tag">Tribunal do Júri</span>
@@ -256,39 +301,27 @@
             </button>
           </figure>
 
-          <figure class="portfolio__item portfolio__item--wide reveal">
-            <button type="button" class="portfolio__trigger" data-lightbox="assets/img/portfolio/sustentacao-oral.jpg" data-caption="Sustentação Oral — Argumentação técnica e combativa">
+          <figure class="portfolio__item reveal">
+            <button type="button" class="portfolio__trigger" data-lightbox="assets/img/portfolio/sustentacao-oral.jpg" data-caption="Sustentação Oral">
               <img src="assets/img/portfolio/sustentacao-oral.jpg" alt="Caius Barros em sustentação oral durante sessão de julgamento" class="portfolio__img portfolio__img--sustentacao" loading="lazy">
               <figcaption class="portfolio__caption">
                 <span class="portfolio__tag">Sustentação Oral</span>
-                <span class="portfolio__desc">Argumentação técnica e combativa</span>
               </figcaption>
             </button>
           </figure>
 
-          <figure class="portfolio__item portfolio__item--portrait reveal">
-            <button type="button" class="portfolio__trigger" data-lightbox="assets/img/portfolio/plenario-foco.jpg" data-caption="Acompanhamento de Júri — Concentração e rigor técnico">
-              <img src="assets/img/portfolio/plenario-foco.jpg" alt="Retrato em preto e branco de Caius Barros atento durante sessão no plenário" class="portfolio__img portfolio__img--top" loading="lazy">
+          <figure class="portfolio__item reveal">
+            <button type="button" class="portfolio__trigger" data-lightbox="assets/img/portfolio/plenario-presenca.jpg" data-caption="Tribunal do Júri">
+              <img src="assets/img/portfolio/plenario-presenca.jpg" alt="Caius Barros de beca no plenário do Tribunal do Júri" class="portfolio__img portfolio__img--top" loading="lazy">
               <figcaption class="portfolio__caption">
-                <span class="portfolio__tag">Em Sessão</span>
-                <span class="portfolio__desc">Concentração e rigor técnico</span>
+                <span class="portfolio__tag">Tribunal do Júri</span>
               </figcaption>
             </button>
           </figure>
 
-          <figure class="portfolio__item portfolio__item--portrait reveal">
-            <button type="button" class="portfolio__trigger" data-lightbox="assets/img/portfolio/plenario-presenca.jpg" data-caption="Plenário — Presença firme em cada etapa do julgamento">
-              <img src="assets/img/portfolio/plenario-presenca.jpg" alt="Caius Barros de beca em postura atenta no plenário do Tribunal do Júri" class="portfolio__img portfolio__img--top" loading="lazy">
-              <figcaption class="portfolio__caption">
-                <span class="portfolio__tag">Plenário</span>
-                <span class="portfolio__desc">Presença firme em julgamento</span>
-              </figcaption>
-            </button>
-          </figure>
-
-          <figure class="portfolio__item portfolio__item--portrait reveal">
-            <button type="button" class="portfolio__trigger" data-lightbox="assets/img/portfolio/atuacao-externa.jpg" data-caption="Caius Barros — Advocacia criminal estratégica">
-              <img src="assets/img/portfolio/atuacao-externa.jpg" alt="Retrato externo de Caius Barros em traje social diante de fachada espelhada" class="portfolio__img portfolio__img--top" loading="lazy">
+          <figure class="portfolio__item reveal">
+            <button type="button" class="portfolio__trigger" data-lightbox="assets/img/portfolio/atuacao-externa.jpg" data-caption="Institucional — Advocacia criminal estratégica">
+              <img src="assets/img/portfolio/atuacao-externa.jpg" alt="Retrato institucional de Caius Barros em traje social" class="portfolio__img portfolio__img--top" loading="lazy">
               <figcaption class="portfolio__caption">
                 <span class="portfolio__tag">Institucional</span>
                 <span class="portfolio__desc">Advocacia criminal estratégica</span>
