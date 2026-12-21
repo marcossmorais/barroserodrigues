@@ -18,7 +18,8 @@ assets/img/
   ├── monogram.svg     # Monograma cb. (vetor)
   ├── favicon.svg      # Ícone do navegador (cb.)
   ├── hero.jpg         # Fotografia editorial de Caius Barros
-  └── caius-barros.jpg # Retrato de Caius Barros
+  ├── caius-barros.jpg # Retrato de Caius Barros
+  └── portfolio/       # Registros reais de atuação em plenário
 ```
 
 ## Dados configurados
@@ -27,7 +28,7 @@ assets/img/
 - **Titular:** Caius Barros — Advogado Criminalista
 - **Telefone / WhatsApp:** (83) 99167-2056
 - **E-mail:** caiusbarrosadvogado@gmail.com
-- **Endereço:** R. José Joaquim do Nascimento, 68 — Centro, Itabaiana - PB
+- **Endereço:** Rua Almeida Barreto, 51 — Centro, Itabaiana - PB
 - **Instagram:** [@caiusbarros](https://instagram.com/caiusbarros)
 
 ## Rodar localmente

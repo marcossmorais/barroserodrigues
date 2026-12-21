@@ -668,6 +668,161 @@ svg { display: block; }
   border-color: var(--gold);
 }
 
+/* ---------- Portfólio / Atuação em Plenário ---------- */
+.portfolio {
+  background: var(--surface);
+  padding-block: 5.5rem;
+  border-top: 1px solid var(--line);
+}
+.portfolio__head {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.portfolio__intro {
+  margin-top: 0;
+}
+.portfolio__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+}
+.portfolio__item {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.portfolio__item:first-child {
+  grid-column: span 2;
+}
+.portfolio__trigger {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.portfolio__item:first-child .portfolio__trigger {
+  aspect-ratio: 4 / 3;
+}
+.portfolio__item:not(:first-child) .portfolio__trigger {
+  aspect-ratio: 3 / 4;
+}
+.portfolio__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+.portfolio__img--juri { object-position: center 36%; }
+.portfolio__img--sustentacao { object-position: 54% 16%; }
+.portfolio__img--top { object-position: center 18%; }
+.portfolio__trigger:hover .portfolio__img {
+  transform: scale(1.03);
+}
+.portfolio__item:hover {
+  border-color: var(--gold-border);
+}
+.portfolio__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2rem 0.85rem 0.85rem;
+  background: linear-gradient(0deg, rgba(9, 10, 12, 0.92) 0%, rgba(9, 10, 12, 0.45) 60%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.portfolio__tag {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.portfolio__desc {
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.portfolio__item:not(:first-child) .portfolio__desc {
+  display: none;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(9, 10, 12, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1.25rem 2.5rem;
+}
+.lightbox[hidden] { display: none; }
+.lightbox__figure {
+  margin: 0;
+  max-width: min(92vw, 920px);
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.lightbox__img {
+  max-width: 100%;
+  max-height: calc(84vh - 3rem);
+  width: auto;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  object-fit: contain;
+}
+.lightbox__caption {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+.lightbox__close,
+.lightbox__nav {
+  position: fixed;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(15, 17, 21, 0.85);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.lightbox__close:hover,
+.lightbox__nav:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.lightbox__close svg,
+.lightbox__nav svg { width: 20px; height: 20px; }
+.lightbox__close { top: 1.25rem; right: 1.25rem; }
+.lightbox__nav { top: 50%; transform: translateY(-50%); }
+.lightbox__nav--prev { left: 1rem; }
+.lightbox__nav--next { right: 1rem; }
+
 /* ---------- Manifesto (Alabaster editorial band) ---------- */
 .manifesto {
   background: var(--alabaster);
@@ -1254,6 +1409,9 @@ svg { display: block; }
   .credential:nth-child(2n) { border-right: none; }
   .credential:nth-last-child(-n+2) { border-bottom: none; }
 
+  .portfolio__item:not(:first-child) .portfolio__desc { display: block; }
+  .portfolio__caption { padding: 2.75rem 1.15rem 1.05rem; }
+  .portfolio__tag { font-size: 0.68rem; letter-spacing: 0.15em; }
   .diferenciais__grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
   .advogado__facts { grid-template-columns: repeat(2, 1fr); }
   .situations-grid__list { grid-template-columns: repeat(2, 1fr); }
@@ -1330,6 +1488,27 @@ svg { display: block; }
     gap: 4.5rem;
   }
   .advogado__frame { max-width: none; }
+
+  .portfolio__head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2.5rem;
+  }
+  .portfolio__grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.25rem;
+  }
+  .portfolio__item:first-child { grid-column: span 3; }
+  .portfolio__item--wide { grid-column: span 3; }
+  .portfolio__item--portrait { grid-column: span 2; }
+  .portfolio__item:first-child .portfolio__trigger,
+  .portfolio__item.portfolio__item--wide .portfolio__trigger { aspect-ratio: 4 / 5; }
+  .portfolio__item.portfolio__item--portrait .portfolio__trigger { aspect-ratio: 3 / 4; }
+  .portfolio__caption { padding: 3.25rem 1.4rem 1.25rem; }
+  .portfolio__desc { font-size: 1.25rem; }
+  .lightbox__nav--prev { left: 2rem; }
+  .lightbox__nav--next { right: 2rem; }
 
   .manifesto__grid {
     grid-template-columns: 0.95fr 1.05fr;

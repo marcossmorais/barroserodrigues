@@ -60,3 +60,57 @@ if ('IntersectionObserver' in window && revealEls.length) {
 } else {
   revealEls.forEach((el) => el.classList.add('is-visible'));
 }
+
+// Lightbox do portfólio
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+const lightboxClose = document.getElementById('lightboxClose');
+const lightboxPrev = document.getElementById('lightboxPrev');
+const lightboxNext = document.getElementById('lightboxNext');
+const triggers = Array.from(document.querySelectorAll('.portfolio__trigger'));
+
+if (lightbox && lightboxImg && triggers.length) {
+  let activeIndex = 0;
+
+  const showImage = (index) => {
+    activeIndex = (index + triggers.length) % triggers.length;
+    const item = triggers[activeIndex];
+    const imgEl = item.querySelector('img');
+    lightboxImg.src = item.dataset.lightbox || '';
+    lightboxImg.alt = imgEl ? imgEl.alt : '';
+    if (lightboxCaption) lightboxCaption.textContent = item.dataset.caption || '';
+  };
+
+  const openLightbox = (index) => {
+    showImage(index);
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (lightboxClose) lightboxClose.focus();
+  };
+
+  const closeLightbox = () => {
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+    if (triggers[activeIndex]) triggers[activeIndex].focus();
+  };
+
+  triggers.forEach((trigger, index) => {
+    trigger.addEventListener('click', () => openLightbox(index));
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightboxPrev) lightboxPrev.addEventListener('click', () => showImage(activeIndex - 1));
+  if (lightboxNext) lightboxNext.addEventListener('click', () => showImage(activeIndex + 1));
+
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (lightbox.hidden) return;
+    if (event.key === 'Escape') closeLightbox();
+    if (event.key === 'ArrowLeft') showImage(activeIndex - 1);
+    if (event.key === 'ArrowRight') showImage(activeIndex + 1);
+  });
+}
