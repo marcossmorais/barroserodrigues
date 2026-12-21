@@ -14,10 +14,10 @@ privacidade.html
 css/styles.css
 js/main.js
 assets/img/
-  ├── logo.svg         # Identidade visual principal (vetor)
-  ├── monogram.svg     # Monograma cb. (vetor)
-  ├── favicon.svg      # Ícone do navegador (cb.)
-  ├── hero.jpg         # Fotografia editorial de Caius Barros
+  ├── logo.png         # Identidade visual principal (PNG transparente)
+  ├── cb-emblem.png    # Emblema CB vinho (PNG transparente)
+  ├── favicon.png      # Ícone do navegador (CB vinho)
+  ├── hero.jpg         # Fotografia editorial 4K de Caius Barros
   ├── caius-barros.jpg # Retrato de Caius Barros
   └── portfolio/       # Registros reais de atuação em plenário
 ```
