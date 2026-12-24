@@ -28,7 +28,7 @@
   --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --radius: 4px;
-  --container: 1180px;
+  --container: 1260px;
 }
 
 /* ---------- Reset ---------- */
@@ -1544,8 +1544,9 @@ svg { display: block; }
    Desktop — 1024px+
    ========================================================= */
 @media (min-width: 1024px) {
-  .header__inner { min-height: 82px; }
-  .logo__icon { height: 50px; }
+  .container { padding-inline: 2rem; }
+  .header__inner { min-height: 86px; }
+  .logo__icon { height: 56px; }
 
   .nav-toggle { display: none; }
   .nav {
@@ -1566,8 +1567,8 @@ svg { display: block; }
   .hero {
     flex-direction: row;
     align-items: center;
-    min-height: calc(100svh - 82px);
-    max-height: 920px;
+    min-height: calc(100svh - 86px);
+    max-height: 980px;
   }
   .hero__photo {
     position: absolute;
@@ -1653,5 +1654,26 @@ svg { display: block; }
     flex-direction: row;
     justify-content: space-between;
     text-align: left;
+  }
+}
+
+/* =========================================================
+   Full HD / Telas amplas — 1536px+ (ajuste sutil, sem exagero)
+   ========================================================= */
+@media (min-width: 1536px) {
+  :root {
+    --container: 1480px;
+  }
+  html {
+    font-size: 16.8px;
+  }
+  .header__inner { min-height: 92px; }
+  .logo__icon { height: 62px; }
+  .hero {
+    min-height: calc(100svh - 92px);
+    max-height: 1040px;
+  }
+  .hero__content {
+    max-width: 620px;
   }
 }
